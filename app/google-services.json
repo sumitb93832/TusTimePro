@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1025943734863",
+    "project_id": "tustimepro",
+    "storage_bucket": "tustimepro.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1025943734863:android:696a530cff1f3b6612f83a",
+        "android_client_info": {
+          "package_name": "com.example.tustimepro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbSNlLL8TQIOEBAvlaZ_klNgvp4IIVhW4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
