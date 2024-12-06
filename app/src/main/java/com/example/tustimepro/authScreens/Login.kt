@@ -1,5 +1,6 @@
 package com.example.tustimepro.authScreens
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,13 +18,16 @@ import androidx.compose.material.Text
 //noinspection UsingMaterialAndMaterial3Libraries
 import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,6 +41,19 @@ fun Login(modifier: Modifier = Modifier, navController: NavController, authViewM
     }
     var password by remember {
         mutableStateOf("")
+    }
+
+    val authState = authViewModel.authState02.observeAsState()
+    val context = LocalContext.current
+
+    LaunchedEffect(authState.value) {
+        when(authState.value){
+            is AuthState.SignedIn -> navController.navigate( "home")
+            is AuthState.ErrorMessage -> Toast.makeText(context,
+                (authState.value as AuthState.ErrorMessage).message, Toast.LENGTH_SHORT).show()
+            else -> Unit
+        }
+
     }
     Box(
         modifier = modifier
@@ -83,7 +100,8 @@ fun Login(modifier: Modifier = Modifier, navController: NavController, authViewM
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(onClick = {
-                navController.navigate("home")
+                authViewModel.login(email, password)
+
             }) {
                 Text(text= "Login", fontSize = 32.sp)
             }
