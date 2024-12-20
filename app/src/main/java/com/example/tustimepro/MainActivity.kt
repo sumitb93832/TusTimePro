@@ -13,6 +13,7 @@ import com.example.tustimepro.authScreens.AuthViewModel
 import com.example.tustimepro.navigation.NavPage
 import com.example.tustimepro.ui.theme.TusTimeProTheme
 
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,7 +22,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             TusTimeProTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    NavPage(modifier = Modifier.padding(innerPadding), authViewModel)
+                    NavPage(modifier = Modifier.padding(innerPadding), authViewModel = authViewModel)
                 }
             }
         }
