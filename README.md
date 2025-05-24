@@ -1,17 +1,14 @@
-TusTimePro
-
+# TusTimePro
 Your personal study‑planning companion for students.
-
- 
 TusTimePro helps TUS students craft a structured study routine so they can achieve their goals without the late‑night cramming.The app offers a fully configurable timetable, task & goal tracking, smart reminders, and even a campus map – all in a modern Material 3 interface built with Jetpack Compose.
 
-✨ Features
+# ✨ Features
 
-Area
+## Area
 
-What you get
+### What you get
 
-Study Timetable
+### Study Timetable
 
 Create and organise study sessions by module, day and time.
 
@@ -39,7 +36,7 @@ Material 3 UI
 
 Clean, responsive design powered by Jetpack Compose.
 
-🛠 Tech Stack
+# 🛠 Tech Stack
 
 Language : Kotlin 1.9
 
@@ -57,7 +54,7 @@ Maps       : Google Maps SDK for Android + Compose Maps
 
 Build      : Gradle 8 with Version Catalog (libs.versions.toml)
 
-📂 Project Structure
+# 📂 Project Structure
 
 TusTimePro/
  └── app/
@@ -73,7 +70,7 @@ TusTimePro/
              │   └── ui/              # Color, Theme & Typography
              └── res/                 # XML resources (strings, icons, etc.)
 
-🙏 Acknowledgements
+# 🙏 Acknowledgements
 
 Jetpack Compose & Material 3
 
